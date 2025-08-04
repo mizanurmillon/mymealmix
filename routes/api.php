@@ -1,6 +1,7 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Api\MealController;
 use App\Http\Controllers\Api\UserController;
 use App\Http\Controllers\Api\ProteinController;
 use App\Http\Controllers\Api\CategoryController;
@@ -65,6 +66,11 @@ Route::group(['middleware' => ['jwt.verify']], function() {
 
     Route::controller(ProteinController::class)->prefix('proteins')->group(function () {
         Route::get('/', 'getProteins');
+    });
+
+    Route::controller(MealController::class)->prefix('meals')->group(function () {
+        Route::get('/', 'getMeals');
+        Route::post('/store', 'storeMeal');
     });
 
 });
