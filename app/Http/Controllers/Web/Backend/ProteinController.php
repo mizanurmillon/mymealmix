@@ -62,7 +62,7 @@ class ProteinController extends Controller
     {
         $request->validate([
             'name' => 'required|string|max:255',
-            'image' => 'required|image|mimes:jpeg,png,jpg,svg|max:5120',
+            'image' => 'required|image|mimes:jpeg,png,jpg,svg|max:5120|dimensions:max_width=27,max_height=35',
         ]);
 
         $data = new Protein();
@@ -86,7 +86,7 @@ class ProteinController extends Controller
     {
         $request->validate([
             'name' => 'required|string|max:255',
-            'image' => 'image|mimes:jpeg,png,jpg,svg|max:5120',
+            'image' => 'image|mimes:jpeg,png,jpg,svg|max:5120|dimensions:max_width=27,max_height=35',
         ]);
 
         $data = Protein::find($id);

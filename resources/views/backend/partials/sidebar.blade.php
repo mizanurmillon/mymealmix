@@ -53,7 +53,7 @@
                 </div>
 
                 <div class="menu-item">
-                    <a class="menu-link {{ request()->routeIs('admin.protein.index') ? 'active' : '' }}"
+                    <a class="menu-link {{ request()->routeIs('admin.protein.*') ? 'active' : '' }}"
                         href="{{ route('admin.protein.index') }}">
                         <span class="menu-icon">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32"

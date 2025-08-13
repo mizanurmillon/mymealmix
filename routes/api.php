@@ -8,6 +8,7 @@ use App\Http\Controllers\Api\CategoryController;
 use App\Http\Controllers\Api\Auth\LoginController;
 use App\Http\Controllers\Api\SocialAuthController;
 use App\Http\Controllers\Api\Auth\RegisterController;
+use App\Http\Controllers\Api\ShuffleController;
 
 /*
 |--------------------------------------------------------------------------
@@ -71,6 +72,11 @@ Route::group(['middleware' => ['jwt.verify']], function() {
     Route::controller(MealController::class)->prefix('meals')->group(function () {
         Route::get('/', 'getMeals');
         Route::post('/store', 'storeMeal');
+        Route::delete('/delete/{id}', 'deleteMeal');
+    });
+
+    Route::controller(ShuffleController::class)->prefix('shuffle')->group(function () {
+        Route::get('/', 'shuffleMeals');
     });
 
 });

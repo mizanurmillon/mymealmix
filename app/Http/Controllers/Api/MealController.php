@@ -14,7 +14,7 @@ class MealController extends Controller
 {
     use ApiResponse;
 
-    public function getMeals()
+    public function getMeals(Request $request)
     {
         $user = auth()->user();
 
@@ -22,11 +22,13 @@ class MealController extends Controller
             return $this->error([], "User Not Found", 404);
         }
 
-        $meals = Meal::with('protein', 'days')->where('user_id', $user->id)->get();
+        $query = Meal::with('protein', 'days')->where('user_id', $user->id);
+
+        $mealsForDayCheck = (clone $query)->get();
 
         // Collect all assigned days from meals
         $assignedDays = [];
-        foreach ($meals as $meal) {
+        foreach ($mealsForDayCheck as $meal) {
             foreach ($meal->days as $day) {
                 $assignedDays[] = $day->day;
             }
@@ -41,19 +43,43 @@ class MealController extends Controller
 
         $allDaysCovered = count($missingDays) === 0;
 
-        return $this->success([
-            'meals' => $meals,
-            'all_days_covered' => $allDaysCovered,
-            'missing_days' => $missingDays,
-        ], "Meals Fetched Successfully", 200);
+        // return $this->success([
+        //     'meals' => $meals,
+        //     'all_days_covered' => $allDaysCovered,
+        //     'missing_days' => $missingDays,
+        // ], "Meals Fetched Successfully", 200);
 
-        
-        // if (!$allDaysCovered) {
-        //             return $this->error([], "All days not covered", 400);
-        //         }
 
-        //         return $this->success($meals, "Meals Fetched Successfully", 200);
-        //     }
+        if (!$allDaysCovered) {
+            return $this->error([], "All days not covered", 400);
+        }
+
+        if ($request->has('search')) {
+            $query->where('name', 'like', '%' . $request->search . '%');
+        }
+
+        // Filter by protein_id
+        if ($request->has('protein_id')) {
+            $query->where('protein_id', $request->protein_id);
+        }
+
+        // Sort by name A-Z or Z-A
+        if ($request->has('sort')) {
+            if ($request->sort === 'asc') {
+                $query->orderBy('name', 'asc');
+            } elseif ($request->sort === 'desc') {
+                $query->orderBy('name', 'desc');
+            }
+        }
+
+        $meals = $query->get();
+
+        if ($meals->isEmpty()) {
+            return $this->error([], "No Meals Found", 404);
+        }
+
+
+        return $this->success($meals, "Meals Fetched Successfully", 200);
     }
 
 
@@ -122,5 +148,24 @@ class MealController extends Controller
 
         $meal->load('days');
         return $this->success($meal, "Meal Created Successfully", 201);
+    }
+
+    public function deleteMeal($id)
+    {
+        $user = auth()->user();
+
+        if (!$user) {
+            return $this->error([], "User Not Found", 404);
+        }
+
+        $meal = Meal::where('id', $id)->where('user_id', $user->id)->first();
+
+        if (!$meal) {
+            return $this->error([], "Meal Not Found", 404);
+        }
+
+        $meal->delete();
+
+        return $this->success([], "Meal Deleted Successfully", 200);
     }
 }

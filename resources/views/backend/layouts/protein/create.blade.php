@@ -55,8 +55,9 @@
                                 <input type="file" placeholder="Enter Image" id="image"
                                     class="dropify form-control @error('image') is-invalid @enderror" name="image"
                                     value="{{ old('image') }}" data-default-file="{{ asset('backend/images/placeholder/image_placeholder.png') }}" />
+                                    <p class="text-danger">image size must be 27 x 35 (jpeg,png,jpg,svg size:5MB)</p>
                                 @error('image')
-                                    <span class="invalid-feedback" role="alert">
+                                    <span class="text-danger" role="alert">
                                         <strong>{{ $message }}</strong>
                                     </span>
                                 @enderror

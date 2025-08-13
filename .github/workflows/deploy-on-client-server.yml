@@ -15,6 +15,6 @@ jobs:
         uses: SamKirkland/FTP-Deploy-Action@4.3.0
         with:
           server: ftp.softvencefsd.xyz
-          username: softvencefsd_yannicktherrien@yannicktherrien.softvencefsd.xyz
-          password: "softvencefsd-yannicktherrien"
+          username: yannicktherrien@yannicktherrien.softvencefsd.xyz
+          password: "softvence_yannicktherrien"
 
