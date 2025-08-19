@@ -31,6 +31,6 @@ class Meal extends Model
 
     public function days()
     {
-        return $this->hasMany(mealDay::class);
+        return $this->hasMany(MealDay::class);
     }
 }
