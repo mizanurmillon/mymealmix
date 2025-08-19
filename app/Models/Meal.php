@@ -26,7 +26,7 @@ class Meal extends Model
 
     public function protein()
     {
-        return $this->belongsTo(protein::class);
+        return $this->belongsTo(Protein::class);
     }
 
     public function days()
