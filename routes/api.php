@@ -76,7 +76,7 @@ Route::group(['middleware' => ['jwt.verify']], function() {
     });
 
     Route::controller(ShuffleController::class)->prefix('shuffle')->group(function () {
-        Route::get('/', 'shuffleMeals');
+        Route::get('/', 'generatePlan');
     });
 
 });

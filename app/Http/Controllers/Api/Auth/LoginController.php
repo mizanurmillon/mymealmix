@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Mail\ForgotPasswordOtp;
 use App\Mail\RegistationOtp;
 use App\Models\EmailOtp;
+use App\Models\Meal;
 use App\Models\User;
 use App\Traits\ApiResponse;
 use Carbon\Carbon;
@@ -15,7 +16,8 @@ use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Validator;
 use Tymon\JWTAuth\Facades\JWTAuth;
 
-class LoginController extends Controller {
+class LoginController extends Controller
+{
 
     use ApiResponse;
 
@@ -26,7 +28,8 @@ class LoginController extends Controller {
      * @return void
      */
 
-    private function sendOtp($user) {
+    private function sendOtp($user)
+    {
         $code = rand(1000, 9999);
 
         // Store verification code in the database
@@ -48,7 +51,8 @@ class LoginController extends Controller {
      * @return void
      */
 
-     private function verifyOTP($user) {
+    private function verifyOTP($user)
+    {
         $code = rand(1000, 9999);
 
         // Store verification code in the database
@@ -70,7 +74,8 @@ class LoginController extends Controller {
      * @return \Illuminate\Http\JsonResponse  JSON response with success or error.
      */
 
-     public function userLogin(Request $request) {
+    public function userLogin(Request $request)
+    {
         $validator = Validator::make($request->all(), [
             'email' => 'required|email|exists:users,email',
             'password' => 'required'
@@ -85,12 +90,11 @@ class LoginController extends Controller {
         $userData = User::where('email', $request->email)->first();
 
         if ($userData && Hash::check($request->password, $userData->password)) {
-            if($userData->email_verified_at == null) {
+            if ($userData->email_verified_at == null) {
 
                 $this->verifyOTP($userData);
 
                 $userData->setAttribute('token', null);
-
             } else {
 
                 if (!$token = JWTAuth::attempt($credentials)) {
@@ -99,6 +103,10 @@ class LoginController extends Controller {
 
                 $userData = auth()->user();
 
+                $hasMeal = Meal::where('user_id', $userData->id)->exists();
+
+                $userData->flag = $hasMeal ? true : false;
+                
                 $userData->setAttribute('token', $token);
             }
         } else {
@@ -115,7 +123,8 @@ class LoginController extends Controller {
      * @return \Illuminate\Http\JsonResponse  JSON response with success or error.
      */
 
-    public function emailVerify(Request $request) {
+    public function emailVerify(Request $request)
+    {
 
         $validator = Validator::make($request->all(), [
             'email' => 'required|email|exists:users,email',
@@ -144,7 +153,8 @@ class LoginController extends Controller {
      * @return \Illuminate\Http\JsonResponse
      */
 
-    public function otpResend(Request $request) {
+    public function otpResend(Request $request)
+    {
 
         $validator = Validator::make($request->all(), [
             'email' => 'required|email|exists:users,email',
@@ -172,7 +182,8 @@ class LoginController extends Controller {
      * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\JsonResponse
      */
-    public function otpVerify(Request $request) {
+    public function otpVerify(Request $request)
+    {
 
         // Validate the request
         $validator = Validator::make($request->all(), [
@@ -217,7 +228,8 @@ class LoginController extends Controller {
      * @return \Illuminate\Http\JsonResponse
      */
 
-    public function resetPassword(Request $request) {
+    public function resetPassword(Request $request)
+    {
         $validator = Validator::make($request->all(), [
             'email'    => 'required|email|exists:users,email',
             'password' => [
