@@ -26,15 +26,16 @@ class ShuffleController extends Controller
         // if ($existingPlan) {
         //     return $this->error([], "Weekly meal plan already exists for this week", 400);
         // }
+        $flag = true;
 
         $meals = Meal::where('user_id', $user->id)->get();
         if ($meals->count() < 7) {
-            return $this->error([], "Not enough meals available. Minimum 7 meals required.", 400);
+            return $this->error(['flag' => false], "Not enough meals available. Minimum 7 meals required.", 400);
         }
 
         $requiredMeals = $this->calculateMinimumMeals();
         if ($meals->count() < $requiredMeals) {
-            return $this->error([], "Not enough meals available. Minimum $requiredMeals meals required.", 400);
+            return $this->error(['flag' => false], "Not enough meals available. Minimum $requiredMeals meals required.", 400);
         }
 
         // ---- Step 1: Determine next shuffle number ----
@@ -71,7 +72,7 @@ class ShuffleController extends Controller
         
         // Check if enough meals are left for this shuffle
         if ($availableMeals->count() < 7) {
-            return $this->error([], "Not enough meals available for this shuffle without repeating first shuffle meals.", 400);
+            return $this->error(['flag' => false], "Not enough meals available for this shuffle without repeating first shuffle meals.", 400);
         }
 
         // ---- Step 4: Create a new Meal Plan ----
@@ -91,7 +92,7 @@ class ShuffleController extends Controller
 
             if (!$meal) {
                 $mealPlan->delete();
-                return $this->error([], "Not enough meals available for this shuffle without repeating first shuffle meals.", 400);
+                return $this->error(['flag' => false], "Not enough meals available for this shuffle without repeating first shuffle meals.", 400);
             }
             
             MealPlanDay::create([
@@ -106,7 +107,7 @@ class ShuffleController extends Controller
             }
         }
 
-        return $this->success(['plan' => $mealPlan->load('days.meal.protein')], "Weekly meal plan generated successfully", 200);
+        return $this->success(['plan' => $mealPlan->load('days.meal.protein'), 'flag' => $flag], "Weekly meal plan generated successfully", 200);
     }
 
     // Calculate Minimum Meals Required
