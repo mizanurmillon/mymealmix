@@ -37,7 +37,7 @@
                     <div class="card">
                         <div class="card-body d-flex justify-content-between">
                             <div>
-                                <h1 class="fs-2hx fw-bold text-gray-800 me-2 lh-1">2</h1>
+                                <h1 class="fs-2hx fw-bold text-gray-800 me-2 lh-1">{{ $totalUsers }}</h1>
                                 <h4 class="fs-4 fw-semibold text-gray-400 mt-5">Total Users</h4>
                             </div>
                             <div>
@@ -98,7 +98,7 @@
                     <div class="card">
                         <div class="card-body d-flex justify-content-between">
                             <div>
-                                <h1 class="fs-2hx fw-bold text-gray-800 me-2 lh-1">2</h1>
+                                <h1 class="fs-2hx fw-bold text-gray-800 me-2 lh-1">{{ $totalProteins }}</h1>
                                 <h4 class="fs-4 fw-semibold text-gray-400 mt-5">Total Protein</h4>
                             </div>
                             <div>

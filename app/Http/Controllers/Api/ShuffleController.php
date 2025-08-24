@@ -24,18 +24,18 @@ class ShuffleController extends Controller
         //     ->first();
 
         // if ($existingPlan) {
-        //     return $this->error([], "Weekly meal plan already exists for this week", 400);
+        //     return $this->error([], "Weekly meal plan already exists for this week", 200);
         // }
         $flag = true;
 
         $meals = Meal::where('user_id', $user->id)->get();
         if ($meals->count() < 7) {
-            return $this->error(['flag' => false], "Not enough meals available. Minimum 7 meals required.", 400);
+            return $this->error(['flag' => false], "Not enough meals available. Minimum 7 meals required.", 200);
         }
 
         $requiredMeals = $this->calculateMinimumMeals();
         if ($meals->count() < $requiredMeals) {
-            return $this->error(['flag' => false], "Not enough meals available. Minimum $requiredMeals meals required.", 400);
+            return $this->error(['flag' => false], "Not enough meals available. Minimum $requiredMeals meals required.", 200);
         }
 
         // ---- Step 1: Determine next shuffle number ----
@@ -72,7 +72,7 @@ class ShuffleController extends Controller
         
         // Check if enough meals are left for this shuffle
         if ($availableMeals->count() < 7) {
-            return $this->error(['flag' => false], "Not enough meals available for this shuffle without repeating first shuffle meals.", 400);
+            return $this->error(['flag' => false], "Not enough meals available for this shuffle without repeating first shuffle meals.", 200);
         }
 
         // ---- Step 4: Create a new Meal Plan ----
@@ -92,7 +92,7 @@ class ShuffleController extends Controller
 
             if (!$meal) {
                 $mealPlan->delete();
-                return $this->error(['flag' => false], "Not enough meals available for this shuffle without repeating first shuffle meals.", 400);
+                return $this->error(['flag' => false], "Not enough meals available for this shuffle without repeating first shuffle meals.", 200);
             }
             
             MealPlanDay::create([
