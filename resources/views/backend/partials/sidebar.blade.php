@@ -56,44 +56,109 @@
                     <a class="menu-link {{ request()->routeIs('admin.protein.*') ? 'active' : '' }}"
                         href="{{ route('admin.protein.index') }}">
                         <span class="menu-icon">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32"
-                                    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"
-                                    stroke-linecap="round" stroke-linejoin="round">
-                                    <path
-                                        d="M13.62 8.382l1.966 -1.967a2 2 0 1 1 3.414 -1.415a2 2 0 1 1 -1.413 3.414l-1.82 1.821" />
-                                    <path
-                                        d="M5.904 18.596c2.733 2.734 5.9 4 7.07 2.829c1.172 -1.172 -.094 -4.338 -2.828 -7.071c-2.733 -2.734 -5.9 -4 -7.07 -2.829c-1.172 1.172 .094 4.338 2.828 7.071z" />
-                                    <path d="M7.5 16l1 1" />
-                                    <path
-                                        d="M12.975 21.425c3.905 -3.906 4.855 -9.288 2.121 -12.021c-2.733 -2.734 -8.115 -1.784 -12.02 2.121" />
-                                </svg>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round"
+                                stroke-linejoin="round">
+                                <path
+                                    d="M13.62 8.382l1.966 -1.967a2 2 0 1 1 3.414 -1.415a2 2 0 1 1 -1.413 3.414l-1.82 1.821" />
+                                <path
+                                    d="M5.904 18.596c2.733 2.734 5.9 4 7.07 2.829c1.172 -1.172 -.094 -4.338 -2.828 -7.071c-2.733 -2.734 -5.9 -4 -7.07 -2.829c-1.172 1.172 .094 4.338 2.828 7.071z" />
+                                <path d="M7.5 16l1 1" />
+                                <path
+                                    d="M12.975 21.425c3.905 -3.906 4.855 -9.288 2.121 -12.021c-2.733 -2.734 -8.115 -1.784 -12.02 2.121" />
+                            </svg>
                         </span>
                         <span class="menu-title">Protein</span>
                     </a>
                 </div>
 
-                {{--  <div data-kt-menu-trigger="click"
-                    class="menu-item {{ request()->routeIs(['faq.*', 'dynamic_page.*']) ? 'active show' : '' }} menu-accordion">
+                <div class="menu-item">
+                    <div class="menu-content">
+                        <div class="separator mx-1 my-2"></div>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-content">
+
+                        <span class="menu-section fs-5 fw-bolder text-uppercase">For Landing Page</span>
+                    </div>
+                </div>
+
+                <div data-kt-menu-trigger="click"
+                    class="menu-item {{ request()->routeIs(['admin.hero_section.*','admin.how_it_works.*','admin.feature_section.*','admin.footer_section.*']) ? 'active show' : '' }} menu-accordion">
                     <span class="menu-link">
                         <span class="menu-icon">
                             <i class="fa-regular fa-file fs-2"></i>
                         </span>
-                        <span class="menu-title">Pages</span>
+                        <span class="menu-title">CMS</span>
                         <span class="menu-arrow"></span>
                     </span>
                     <div class="menu-sub menu-sub-accordion">
                         <div class="menu-item">
-                            <a href="{{ route('dynamic_page.index') }}"
-                                class="menu-link {{ request()->routeIs(['dynamic_page.index', 'dynamic_page.create', 'dynamic_page.update']) ? 'active show' : '' }}">
+                            <a href="{{ route('admin.hero_section.index') }}" class="menu-link {{ request()->routeIs(['admin.hero_section.*']) ? 'active show' : '' }}">
                                 <span class="menu-bullet">
                                     <span class="bullet bullet-dot"></span>
                                 </span>
-                                <span class="menu-title">Dynamic Page</span>
+                                <span class="menu-title">Hero Section</span>
                             </a>
                         </div>
                     </div>
-                </div>  --}}
+                    <div class="menu-sub menu-sub-accordion">
+                        <div class="menu-item">
+                            <a href="{{ route('admin.how_it_works.index') }}" class="menu-link {{ request()->routeIs(['admin.how_it_works.*']) ? 'active show' : '' }}">
+                                <span class="menu-bullet">
+                                    <span class="bullet bullet-dot"></span>
+                                </span>
+                                <span class="menu-title">How It Works</span>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="menu-sub menu-sub-accordion">
+                        <div class="menu-item">
+                            <a href="{{ route('admin.feature_section.index') }}" class="menu-link {{ request()->routeIs(['admin.feature_section.*']) ? 'active show' : '' }}">
+                                <span class="menu-bullet">
+                                    <span class="bullet bullet-dot"></span>
+                                </span>
+                                <span class="menu-title">Feature Section</span>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="menu-sub menu-sub-accordion">
+                        <div class="menu-item">
+                            <a href="{{ route('admin.footer_section.index') }}" class="menu-link {{ request()->routeIs(['admin.footer_section.*']) ? 'active show' : '' }}">
+                                <span class="menu-bullet">
+                                    <span class="bullet bullet-dot"></span>
+                                </span>
+                                <span class="menu-title">Footer Section</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
 
+                <div class="menu-item">
+                    <a class="menu-link {{ request()->routeIs('admin.faqs.*') ? 'active' : '' }}"
+                        href="{{ route('admin.faqs.index') }}">
+                        <span class="menu-icon">
+
+                            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"
+                                fill="none" stroke="#000000" stroke-width="1" stroke-linecap="round"
+                                stroke-linejoin="round">
+                                <path
+                                    d="M19.875 6.27c.7 .398 1.13 1.143 1.125 1.948v7.284c0 .809 -.443 1.555 -1.158 1.948l-6.75 4.27a2.269 2.269 0 0 1 -2.184 0l-6.75 -4.27a2.225 2.225 0 0 1 -1.158 -1.948v-7.285c0 -.809 .443 -1.554 1.158 -1.947l6.75 -3.98a2.33 2.33 0 0 1 2.25 0l6.75 3.98h-.033z" />
+                                <path d="M12 16v.01" />
+                                <path d="M12 13a2 2 0 0 0 .914 -3.782a1.98 1.98 0 0 0 -2.414 .483" />
+                            </svg>
+
+                        </span>
+                        <span class="menu-title">Faqs</span>
+                    </a>
+                </div>
+
+                <div class="menu-item">
+                    <div class="menu-content">
+                        <div class="separator mx-1 my-2"></div>
+                    </div>
+                </div>
                 <div data-kt-menu-trigger="click"
                     class="menu-item {{ request()->routeIs(['profile.setting', 'system.index', 'mail.setting', 'social.index']) ? 'active show' : '' }} menu-accordion">
                     <span class="menu-link">

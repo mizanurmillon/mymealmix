@@ -36,23 +36,23 @@ class MealController extends Controller
 
         $assignedDays = array_unique($assignedDays);
 
-        // 7 expected days
-        $expectedDays = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+        // // 7 expected days
+        // $expectedDays = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 
-        $missingDays = array_diff($expectedDays, $assignedDays);
+        // $missingDays = array_diff($expectedDays, $assignedDays);
 
-        $allDaysCovered = count($missingDays) === 0;
+        // $allDaysCovered = count($missingDays) === 0;
 
-        // return $this->success([
-        //     'meals' => $meals,
-        //     'all_days_covered' => $allDaysCovered,
-        //     'missing_days' => $missingDays,
-        // ], "Meals Fetched Successfully", 200);
+        // // return $this->success([
+        // //     'meals' => $meals,
+        // //     'all_days_covered' => $allDaysCovered,
+        // //     'missing_days' => $missingDays,
+        // // ], "Meals Fetched Successfully", 200);
 
 
-        if (!$allDaysCovered) {
-            return $this->error([], "All days not covered", 400);
-        }
+        // if (!$allDaysCovered) {
+        //     return $this->error([], "All days not covered", 400);
+        // }
 
         if ($request->has('search')) {
             $query->where('name', 'like', '%' . $request->search . '%');

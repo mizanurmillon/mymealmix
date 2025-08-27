@@ -16,10 +16,10 @@ class SystemSettingSeeder extends Seeder
         SystemSetting::insert([
             [
                 'id'             => 1,
-                'system_name'    => 'Laravel Stater Kit',
+                'system_name'    => 'My Meal Mix',
                 'email'          => 'support@gmail.com',
-                'logo'           => null,
-                'favicon'        => null,
+                'logo'           => 'backend/images/Logo.png',
+                'favicon'        => 'backend/images/Logo.png',
                 'created_at'     => Carbon::now(),
             ],
         ]);
