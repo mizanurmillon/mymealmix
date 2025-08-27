@@ -1,6 +1,6 @@
 @extends('backend.app')
 
-@section('title', 'Home Hero Section')
+@section('title', 'Home Feature Section')
 
 @section('content')
     <!--begin::Toolbar-->
@@ -22,7 +22,7 @@
                     </li>
 
                     <li class="breadcrumb-item text-muted"> Cms </li>
-                    <li class="breadcrumb-item text-muted"> Home Hero Section </li>
+                    <li class="breadcrumb-item text-muted"> Feature Section </li>
 
                 </ul>
                 <!--end::Breadcrumb-->
