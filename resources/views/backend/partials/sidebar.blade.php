@@ -53,6 +53,27 @@
                 </div>
 
                 <div class="menu-item">
+                    <a class="menu-link {{ request()->routeIs('admin.users.*') ? 'active' : '' }}"
+                        href="{{ route('admin.users.index') }}">
+                        <span class="menu-icon">
+
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round"
+                                stroke-linejoin="round">
+                                <path d="M10 13a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+                                <path d="M8 21v-1a2 2 0 0 1 2 -2h4a2 2 0 0 1 2 2v1" />
+                                <path d="M15 5a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+                                <path d="M17 10h2a2 2 0 0 1 2 2v1" />
+                                <path d="M5 5a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+                                <path d="M3 13v-1a2 2 0 0 1 2 -2h2" />
+                            </svg>
+
+                        </span>
+                        <span class="menu-title">Users</span>
+                    </a>
+                </div>
+
+                <div class="menu-item">
                     <a class="menu-link {{ request()->routeIs('admin.protein.*') ? 'active' : '' }}"
                         href="{{ route('admin.protein.index') }}">
                         <span class="menu-icon">
@@ -85,7 +106,7 @@
                 </div>
 
                 <div data-kt-menu-trigger="click"
-                    class="menu-item {{ request()->routeIs(['admin.hero_section.*','admin.how_it_works.*','admin.feature_section.*','admin.footer_section.*']) ? 'active show' : '' }} menu-accordion">
+                    class="menu-item {{ request()->routeIs(['admin.hero_section.*', 'admin.how_it_works.*', 'admin.feature_section.*', 'admin.footer_section.*']) ? 'active show' : '' }} menu-accordion">
                     <span class="menu-link">
                         <span class="menu-icon">
                             <i class="fa-regular fa-file fs-2"></i>
@@ -95,7 +116,8 @@
                     </span>
                     <div class="menu-sub menu-sub-accordion">
                         <div class="menu-item">
-                            <a href="{{ route('admin.hero_section.index') }}" class="menu-link {{ request()->routeIs(['admin.hero_section.*']) ? 'active show' : '' }}">
+                            <a href="{{ route('admin.hero_section.index') }}"
+                                class="menu-link {{ request()->routeIs(['admin.hero_section.*']) ? 'active show' : '' }}">
                                 <span class="menu-bullet">
                                     <span class="bullet bullet-dot"></span>
                                 </span>
@@ -105,7 +127,8 @@
                     </div>
                     <div class="menu-sub menu-sub-accordion">
                         <div class="menu-item">
-                            <a href="{{ route('admin.how_it_works.index') }}" class="menu-link {{ request()->routeIs(['admin.how_it_works.*']) ? 'active show' : '' }}">
+                            <a href="{{ route('admin.how_it_works.index') }}"
+                                class="menu-link {{ request()->routeIs(['admin.how_it_works.*']) ? 'active show' : '' }}">
                                 <span class="menu-bullet">
                                     <span class="bullet bullet-dot"></span>
                                 </span>
@@ -115,7 +138,8 @@
                     </div>
                     <div class="menu-sub menu-sub-accordion">
                         <div class="menu-item">
-                            <a href="{{ route('admin.feature_section.index') }}" class="menu-link {{ request()->routeIs(['admin.feature_section.*']) ? 'active show' : '' }}">
+                            <a href="{{ route('admin.feature_section.index') }}"
+                                class="menu-link {{ request()->routeIs(['admin.feature_section.*']) ? 'active show' : '' }}">
                                 <span class="menu-bullet">
                                     <span class="bullet bullet-dot"></span>
                                 </span>
@@ -125,7 +149,8 @@
                     </div>
                     <div class="menu-sub menu-sub-accordion">
                         <div class="menu-item">
-                            <a href="{{ route('admin.footer_section.index') }}" class="menu-link {{ request()->routeIs(['admin.footer_section.*']) ? 'active show' : '' }}">
+                            <a href="{{ route('admin.footer_section.index') }}"
+                                class="menu-link {{ request()->routeIs(['admin.footer_section.*']) ? 'active show' : '' }}">
                                 <span class="menu-bullet">
                                     <span class="bullet bullet-dot"></span>
                                 </span>
@@ -140,9 +165,9 @@
                         href="{{ route('admin.faqs.index') }}">
                         <span class="menu-icon">
 
-                            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"
-                                fill="none" stroke="#000000" stroke-width="1" stroke-linecap="round"
-                                stroke-linejoin="round">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32"
+                                viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="1"
+                                stroke-linecap="round" stroke-linejoin="round">
                                 <path
                                     d="M19.875 6.27c.7 .398 1.13 1.143 1.125 1.948v7.284c0 .809 -.443 1.555 -1.158 1.948l-6.75 4.27a2.269 2.269 0 0 1 -2.184 0l-6.75 -4.27a2.225 2.225 0 0 1 -1.158 -1.948v-7.285c0 -.809 .443 -1.554 1.158 -1.947l6.75 -3.98a2.33 2.33 0 0 1 2.25 0l6.75 3.98h-.033z" />
                                 <path d="M12 16v.01" />

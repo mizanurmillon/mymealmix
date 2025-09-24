@@ -13,6 +13,8 @@ class DashboardController extends Controller
         $totalUsers = User::where('role', '!=', 'admin')->count();
 
         $totalProteins = Protein::count();
+
+        
         return view('backend.layouts.index', compact('totalUsers', 'totalProteins'));
     }
 }

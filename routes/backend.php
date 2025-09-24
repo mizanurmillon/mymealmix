@@ -1,13 +1,15 @@
 <?php
 
+
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Web\Backend\FaqController;
+use App\Http\Controllers\Web\Backend\UserController;
 use App\Http\Controllers\Web\Backend\ProteinController;
 use App\Http\Controllers\Web\Backend\DashboardController;
 use App\Http\Controllers\Web\Backend\HeroSctionController;
 use App\Http\Controllers\Web\Backend\HowItWorksController;
-use App\Http\Controllers\Web\Backend\FeatureSectionController;
 use App\Http\Controllers\Web\Backend\FooterSectionController;
+use App\Http\Controllers\Web\Backend\FeatureSectionController;
 
 Route::get('/dashboard', [DashboardController::class, 'index'])->name('admin.dashboard');
 
@@ -54,4 +56,8 @@ Route::controller(FeatureSectionController::class)->group(function () {
 Route::controller(FooterSectionController::class)->group(function () {
     Route::get('/footer_section', 'index')->name('admin.footer_section.index');
     Route::post('/footer_section/update', 'update')->name('admin.footer_section.update');
+});
+
+Route::controller(UserController::class)->group(function () {
+    Route::get('/users', 'index')->name('admin.users.index');
 });
