@@ -33,8 +33,8 @@ class SystemSettingController extends Controller {
         $validator = Validator::make($request->all(), [
             'system_name'    => 'nullable|string',
             'email'          => 'required|email',
-            'logo'           => 'nullable|image|mimes:png,jpg,jpeg,svg|max:2048',
-            'favicon'        => 'nullable|image|mimes:png,jpg,jpeg,svg|max:2048',
+            'logo'           => 'nullable|image|mimes:png,jpg,jpeg,svg|max:5120',
+            'favicon'        => 'nullable|image|mimes:png,jpg,jpeg,svg|max:5120',
         ]);
 
         if ($validator->fails()) {

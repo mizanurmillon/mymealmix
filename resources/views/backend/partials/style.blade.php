@@ -7,12 +7,17 @@
 <!--end::Vendor Stylesheets-->
 
 {{-- main resourse start --}}
+<!-- DataTables CSS -->
 <link rel="stylesheet" href="{{ asset('backend/css/datatables.min.css') }}" />
+<link rel="stylesheet" href="https://cdn.datatables.net/buttons/2.4.1/css/buttons.dataTables.min.css">
 <link rel="stylesheet" href="{{ asset('backend/css/lineicons.css') }}" />
 <link rel="stylesheet" href="{{ asset('backend/css/bootstrap-icons.css') }}" />
 <link rel="stylesheet" href="{{ asset('backend/css/toastr.css') }}" />
 <link rel="stylesheet" href="{{ asset('backend/css/dropify.min.css') }}">
 {{-- main resourse end --}}
+
+
+
 
 <!--begin::Global Stylesheets Bundle(mandatory for all pages)-->
 <link rel="stylesheet" type="text/css" href="{{ asset('backend/plugins/global/plugins.bundle.css') }}" />

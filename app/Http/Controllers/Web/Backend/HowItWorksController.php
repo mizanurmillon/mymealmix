@@ -63,7 +63,7 @@ class HowItWorksController extends Controller
         $request->validate([
             'title' => 'required|string|max:255',
             'sub_title' => 'required|string|max:5000',
-            'file_url' => 'nullable|image|mimes:jpeg,png,jpg,svg,webp|max:50120',
+            'file_url' => 'nullable|image|mimes:jpeg,png,jpg,svg,webp|max:5120',
         ]);
         $how_it_works = Cms::where('page_name', Page::HOME->value)->where('section_name', PageSection::HOW_IT_WORKS->value)->first();
 

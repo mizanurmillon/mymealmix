@@ -30,7 +30,7 @@ class FeatureSectionController extends Controller
         
         $request->validate([
             'title' => 'required|string|max:255',
-            'file_url' => 'nullable|file|mimes:jpg,jpeg,png,gif,svg|max:50120', 
+            'file_url' => 'nullable|file|mimes:jpg,jpeg,png,gif,svg,webp|max:50120', 
         ]);
 
         $feature_section = Cms::where('page_name', Page::HOME->value)->where('section_name', PageSection::FEATURE_SECTION->value)->first();

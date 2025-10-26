@@ -72,6 +72,7 @@
                                     class="dropify form-control @error('file_url') is-invalid @enderror" name="file_url"
                                     value="{{ old('file_url') }}" accept="image/*"
                                     data-default-file="{{ asset($how_it_works->file_url ?? 'backend/images/placeholder/image_placeholder.png') }}" />
+                                    <p class="text-muted mt-2">Please upload an image file (JPG, JPEG, PNG, GIF, SVG, or WEBP) with a maximum size of 5MB.</p>
 
                                 @error('file_url')
                                     <span class="text-danger" role="alert">

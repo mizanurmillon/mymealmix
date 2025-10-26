@@ -1,5 +1,8 @@
 @extends('backend.app')
 
+@push('style')
+   
+@endpush
 @section('title', 'User List')
 
 @section('content')
@@ -63,6 +66,7 @@
 
 
 @push('script')
+   
     <script>
         $(document).ready(function() {
             $.ajaxSetup({
@@ -88,17 +92,15 @@
                           </div>
                             </div>`
                     },
-
                     scroller: {
                         loadingIndicator: false
                     },
                     pagingType: "full_numbers",
-                    dom: "<'row justify-content-between table-topbar'<'col-md-2 col-sm-4 px-0'l><'col-md-2 col-sm-4 px-0'f>>tipr",
+                    dom: "<'row justify-content-between table-topbar'<'col-md-2 col-sm-4 px-0'l><'col-md-2 col-sm-4 px-0'f>>Brtip",
                     ajax: {
                         url: "{{ route('admin.users.index') }}",
                         type: "get",
                     },
-
                     columns: [{
                             data: 'DT_RowIndex',
                             name: 'DT_RowIndex',
@@ -136,9 +138,23 @@
                             searchable: false
                         }
                     ],
+                    //dom: 'Bfrtip',  // This enables Buttons
+                    buttons: [
+                        {
+                            extend: 'excel',
+                            className: 'btn btn-sm btn-success'
+                        },
+                        {
+                            extend: 'pdf',
+                            className: 'btn btn-sm btn-danger'
+                        },
+                        {
+                            extend: 'print',
+                            className: 'btn btn-sm btn-warning'
+                        }
+                    ]
                 });
 
-                dTable.buttons().container().appendTo('#file_exports');
                 new DataTable('#example', {
                     responsive: true
                 });

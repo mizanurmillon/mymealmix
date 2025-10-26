@@ -21,7 +21,6 @@ class ShuffleController extends Controller
 
         // ---------- Step 1: Basic Validation ----------
         $meals = Meal::where('user_id', $user->id)->get();
-
         if ($meals->count() < 7) {
             return $this->error(['flag' => false], "Not enough meals available. Minimum 7 meals required.", 200);
         }
@@ -30,48 +29,56 @@ class ShuffleController extends Controller
         $latestPlan = MealPlan::where('user_id', $user->id)->latest('shuffle_number')->first();
         $nextShuffleNumber = $latestPlan ? $latestPlan->shuffle_number + 1 : 1;
 
-        // ---------- Step 3: Get meals used in last 4 weeks (Rule 4.1–4.3) ----------
+        // ---------- Step 3: Get meals used in last 4 weeks ----------
         $recentMealIds = MealPlanDay::whereHas('mealPlan', function ($q) use ($user) {
             $q->where('user_id', $user->id)
                 ->where('week_start_date', '>=', now()->subWeeks(4)->startOfWeek());
         })->pluck('meal_id')->toArray();
 
-        // ---------- Step 4: Filter out meals used in last 4 weeks ----------
         $availableMeals = $meals->whereNotIn('id', $recentMealIds);
-
-        // If less than 7 meals remain, relax the rule (Case B)
         if ($availableMeals->count() < 7) {
-            $availableMeals = $meals; // fallback to full list
+            $availableMeals = $meals; // fallback
         }
 
-        // ---------- Step 5: Create new meal plan ----------
+        // ---------- Step 4: Create new meal plan ----------
         $mealPlan = MealPlan::create([
             'user_id' => $user->id,
             'week_start_date' => now()->startOfWeek(),
             'shuffle_number' => $nextShuffleNumber,
         ]);
 
-        // ---------- Step 6: Shuffle Meals ----------
         $days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
         $assignedMeals = [];
 
-        // Group meals by protein_type for adjacency rules
-        $groupedMeals = $availableMeals->groupBy('protein_id');
+        // Day Type Map
+        $dayTypeMap = [
+            'Sunday' => ['All Days', 'Sunday to Thursday', 'Friday to Saturday'],
+            'Monday' => ['All Days', 'Sunday to Thursday'],
+            'Tuesday' => ['All Days', 'Sunday to Thursday'],
+            'Wednesday' => ['All Days', 'Sunday to Thursday'],
+            'Thursday' => ['All Days', 'Sunday to Thursday'],
+            'Friday' => ['All Days', 'Friday to Saturday'],
+            'Saturday' => ['All Days', 'Friday to Saturday'],
+        ];
 
-        // Check how many unique proteins exist
+        // ---------- Step 5: Shuffle Meals ----------
+        $groupedMeals = $availableMeals->groupBy('protein_id');
         $uniqueProteinCount = $groupedMeals->count();
 
         if ($uniqueProteinCount === 1) {
-            // ---------- Case: Single Protein (Rule 2) ----------
-            $shuffled = $availableMeals->shuffle()->take(7);
+            $shuffled = $availableMeals->shuffle()->values();
         } else {
-            // ---------- Case: Multiple Proteins (Rule 3) ----------
             $shuffled = $this->interleaveMeals($groupedMeals, 7);
         }
 
-        // ---------- Step 7: Save to MealPlanDay ----------
-        foreach ($days as $index => $day) {
-            $meal = $shuffled[$index] ?? null;
+        // ---------- Step 6: Assign Meals per Day ----------
+        foreach ($days as $day) {
+            // Filter by day_type
+            $mealsForToday = $shuffled->filter(function ($meal) use ($day, $dayTypeMap) {
+                return in_array($meal->day_type, $dayTypeMap[$day]);
+            });
+
+            $meal = $mealsForToday->first();
             if (!$meal) continue;
 
             MealPlanDay::create([
@@ -81,6 +88,9 @@ class ShuffleController extends Controller
             ]);
 
             $assignedMeals[] = $meal->id;
+
+            // Remove from shuffled to avoid repeat in same week
+            $shuffled = $shuffled->reject(fn($m) => $m->id == $meal->id)->values();
         }
 
         return $this->success([

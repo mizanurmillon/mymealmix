@@ -76,6 +76,7 @@
                                         <input type="file" class="dropify @error('logo') is-invalid @enderror" name="logo"
                                             id="logo"
                                             data-default-file="@isset($setting){{ asset($setting->logo) }}@endisset" />
+                                            <p class="text-muted mt-2">Please upload an image file (JPG, JPEG, PNG, GIF, SVG, or WEBP) with a maximum size of 5MB.</p>
                                     </div>
                                     @error('logo')
                                         <span class="text-danger" role="alert">
@@ -90,6 +91,7 @@
                                         <input type="file" class="dropify @error('favicon') is-invalid @enderror"
                                             name="favicon" id="favicon"
                                             data-default-file="@isset($setting){{ asset($setting->favicon) }}@endisset" />
+                                            <p class="text-muted mt-2">Please upload an image file (JPG, JPEG, PNG, GIF, SVG, or WEBP) with a maximum size of 5MB.</p>
                                     </div>
                                     @error('favicon')
                                         <span class="text-danger" role="alert">

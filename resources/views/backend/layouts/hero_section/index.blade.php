@@ -66,6 +66,7 @@
 
                                 <input type="file" placeholder="Enter Video" id="file_url"
                                     class="form-control @error('file_url') is-invalid @enderror" name="file_url" value="{{ old('file_url') }}" accept="video/*" />
+                                    <p class="text-muted mt-2">Please upload a video file (mp4,mov,mkv,wmv,flv,avi,webm) with a maximum size of 500MB.</p>
 
                                 @if (isset($hero_section) && $hero_section->file_url)
                                     <video width="320" height="240" controls class="mt-1">

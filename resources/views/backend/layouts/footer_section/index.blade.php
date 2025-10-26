@@ -86,8 +86,9 @@
                            <div class="input-style-1 mt-4">
                                 <label for="image">Upload Image:</label>
 
-                                <input type="file" placeholder="Enter Video" id="file_url"
+                                <input type="file" placeholder="Enter local image" id="file_url"
                                     class="dropify form-control @error('file_url') is-invalid @enderror" name="file_url" value="{{ old('file_url') }}" accept="image/*" data-default-file="{{ asset($footer_section->file_url ?? 'backend/images/placeholder/image_placeholder.png') }}" />
+                                    <p class="text-muted mt-2">Please upload an image file (JPG, JPEG, PNG, GIF, SVG, or WEBP) with a maximum size of 5MB.</p>
                                 @error('file_url')
                                     <span class="text-danger" role="alert">
                                         <strong>{{ $message }}</strong>
